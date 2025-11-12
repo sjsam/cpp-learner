@@ -1,0 +1,13 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/workspace:cached          # bind-mount project folder
+    working_dir: /workspace
+    cap_add:
+      - SYS_PTRACE                   # make GDB work inside container
+    security_opt:
+      - seccomp:unconfined
+    command: ["sleep", "infinity"]   # keep container alive for VS Code

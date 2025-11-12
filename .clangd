@@ -1,0 +1,27 @@
+CompileFlags:
+  Add: 
+    - "-fprebuilt-module-path=/workspace/build/modules"
+    - "-fmodule-file=std=/workspace/build/modules/std.pcm"
+    - "-fmodule-file=mymodule=/workspace/build/modules/mymodule.pcm"
+    - "-fmodule-file=roman=/workspace/build/modules/roman.pcm"
+    - "-fmodule-file=greetings=/workspace/build/modules/greetings.pcm"
+    - "-fmodule-file=sjsam_calc=/workspace/build/modules/sjsam_calc.pcm"
+    - "-fmodule-file=test=/workspace/build/modules/test.pcm"
+    - "-fmodule-file=geometry=/workspace/build/modules/geometry.pcm"
+    - "-fmodule-file=utils=/workspace/build/modules/utils.pcm"
+    - "-fmodule-file=math=/workspace/build/modules/math.pcm"
+  Compiler: clang++-19
+
+Index:
+  Background: Build
+
+Diagnostics:
+  ClangTidy:
+    Add: ["modernize-*", "performance-*"]
+    Remove: ["modernize-use-trailing-return-type"]
+  
+# Enable module support
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
